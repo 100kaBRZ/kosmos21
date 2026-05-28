@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Послание</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #0a0e2a, #1e1e3e);
+      color: #fff;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      text-align: center;
+      overflow: hidden;
+      position: relative;
+    }
+    /* Космический фон с звездами */
+    body::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.1) 0%, transparent 70%),
+        radial-gradient(circle at 30% 50%, rgba(255, 255, 255, 0.05) 0%, transparent 60%),
+        radial-gradient(circle at 70% 80%, rgba(255, 255, 255, 0.08) 0%, transparent 50%);
+      z-index: -1;
+    }
+    h1 {
+      font-size: 2.5rem;
+      text-shadow: 0 0 15px #ff00ff, 0 0 30px #00a0ff;
+      line-height: 1.3;
+      margin-bottom: 20px;
+      animation: fadeIn 1s ease-in-out;
+      max-width: 90%;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .btn {
+      padding: 14px 32px;
+      font-size: 1.2rem;
+      background: linear-gradient(to right, #ff00ff, #00a0ff);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    }
+    .btn:active {
+      transform: translateY(0);
+    }
+    .audio-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+    }
+    audio {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>Да ты просто космос!<br>У тебя всё получится, я верю в тебя!</h1>
+  <button class="btn" id="playBtn">🔊 Нажми, чтобы услышать</button>
+
+  <!-- ЗАМЕНИТЕ ССЫЛКУ НИЖЕ НА ВАШУ ПРЯМУЮ ССЫЛКУ НА .mp3 -->
+  <div class="audio-container">
+    <audio id="audio" src="audio.mp3" preload="auto" playsinline></audio>
+  </div>
+
+  <script>
+    const audio = document.getElementById('audio');
+    const btn = document.getElementById('playBtn');
+
+    // Проверка, может ли браузер запустить звук автоматически
+    window.addEventListener('load', () => {
+      // Пытаемся запустить звук без взаимодействия
+      audio.play().then(() => {
+        btn.classList.add('hidden');
+        console.log('Звук запущен автоматически!');
+      }).catch(() => {
+        console.log('Автозапуск заблокирован. Подожди нажатия.');
+        btn.classList.remove('hidden');
+      });
+    });
+
+    // Запуск по нажатию кнопки (гарантированный вариант)
+    btn.addEventListener('click', () => {
+      audio.play();
+      btn.classList.add('hidden');
+    });
+  </script>
+</body>
+</html>
